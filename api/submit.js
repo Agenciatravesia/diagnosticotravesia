@@ -44,22 +44,21 @@ export default async function handler(req, res) {
       'META 12 MESES: ' + (body['Meta 12 meses']||''),
     ].join('\n');
 
-    const response = await fetch(
-      'https://api.airtable.com/v0/' + BASE_ID + '/' + encodeURIComponent(TABLE),
-      {
-        method: 'POST',
-        headers: {
-          'Authorization': 'Bearer ' + TOKEN,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          fields: {
-            "Nombre": nombre + ' — ' + correo,
-            "Notes": resumen
-          }
-        }),
-      }
-    );
+    const url = 'https://api.airtable.com/v0/' + BASE_ID + '/' + encodeURIComponent(TABLE);
+    
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + TOKEN,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        fields: {
+          "Nombre": nombre + ' — ' + correo,
+          "Notes": resumen
+        }
+      }),
+    });
 
     const data = await response.json();
     if (!response.ok) return res.status(response.status).json(data);
